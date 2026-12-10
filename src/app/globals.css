@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #15201B;
+  --surface: #22302A;
+  --surface-elevated: #2C3B33;
+  --text-primary: #F2EDE4;
+  --text-muted: #A8A093;
+  --accent: #B9925A;
+  --accent-hover: #D0A96E;
+  --saffron: #D98B2B;
+  --terracotta: #B65C3E;
+  --border: rgba(185, 146, 90, 0.25);
+}
+
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--text-primary);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  html[lang="hi"] body {
+    font-family: var(--font-noto-hindi), var(--font-dm-sans), system-ui, sans-serif;
+    line-height: 1.8;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+    overflow-wrap: break-word;
+  }
+
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3 {
+    font-family: var(--font-tiro-hindi), var(--font-cormorant), Georgia, serif;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+  }
+
+  ::selection {
+    background-color: rgba(185, 146, 90, 0.3);
+    color: #F2EDE4;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .editorial-container {
+    @apply mx-auto w-full max-w-editorial px-4 sm:px-8 md:px-10;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .editorial-section {
+    @apply py-14 sm:py-16 md:py-[112px];
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 7vw, 3.875rem);
+    line-height: 1.1;
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 6.2vw, 3.75rem);
+    line-height: 1.1;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    line-height: 1.14;
+  }
+
+  .ui-label {
+    font-family: var(--font-dm-sans), var(--font-noto-hindi), system-ui, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .brass-divider {
+    height: 1px;
+    background-color: var(--border);
+  }
+
+  /* Mehrab (Indian arch) image mask */
+  .mehrab-arch {
+    border-top-left-radius: 50% 34%;
+    border-top-right-radius: 50% 34%;
+  }
+
+  /* Old handwritten recipe notebook card paper texture (CSS only) */
+  .notebook-paper {
+    background-color: #242E27;
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(185, 146, 90, 0.14) 32px
+      );
+  }
+
+  /* Brass filled button ALWAYS uses dark text (#15201B) for WCAG contrast */
+  .btn-brass {
+    @apply inline-flex items-center justify-center min-h-[44px] px-6 sm:px-7 py-3 text-[12px] uppercase tracking-[0.14em] font-normal transition-colors duration-300 ease-editorial;
+    background-color: var(--accent);
+    color: #15201B;
+  }
+
+  .btn-brass-outline {
+    @apply inline-flex items-center justify-center min-h-[44px] px-6 sm:px-7 py-3 text-[12px] uppercase tracking-[0.14em] font-normal transition-colors duration-300 ease-editorial;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    background-color: transparent;
+  }
+
+  .editorial-hover-zoom {
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .editorial-hover-overlay {
+    transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Hover effects only on mouse/pointer devices — prevents sticky hover on touchscreens */
+  @media (hover: hover) and (pointer: fine) {
+    .btn-brass:hover {
+      background-color: var(--accent-hover);
+      color: #15201B;
+    }
+
+    .btn-brass-outline:hover {
+      background-color: rgba(185, 146, 90, 0.12);
+      border-color: var(--accent-hover);
+      color: var(--accent-hover);
+    }
+
+    .group:hover .editorial-hover-zoom,
+    .editorial-hover-zoom:hover {
+      transform: scale(1.03);
+    }
+
+    .group:hover .editorial-hover-overlay {
+      opacity: 0.4;
+    }
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
