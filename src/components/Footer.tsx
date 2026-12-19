@@ -165,6 +165,11 @@ export function Footer() {
             {t("fssai")}: {siteConfig.fssaiNumber}
           </p>
         </div>
+
+        <div className="mt-4 pt-4 border-t border-border/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-text-muted/85">
+          <p>{t("portfolioNote")}</p>
+          <p className="text-accent">{t("conceptCredit")}</p>
+        </div>
       </div>
     </footer>
   );

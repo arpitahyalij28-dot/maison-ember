@@ -221,7 +221,9 @@
     "newsletterSuccess": "Thank you. You are on our seasonal list.",
     "newsletterError": "Please enter a valid email address.",
     "fssai": "FSSAI Licence No.",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "portfolioNote": "Portfolio concept · Illustrative listings",
+    "conceptCredit": "Concept by Forgenaut"
   },
   "common": {
     "callUs": "Call Us",
